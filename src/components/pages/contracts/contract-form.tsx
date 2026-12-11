@@ -1,5 +1,6 @@
 'use client';
 
+import { ExportableDataGrid } from '@/components/shared/gridExport/exportableDataGrid';
 import { listReturnUrl } from '@/utils/listReturn';
 import {runWithCleanup} from '@/utils/runWithCleanup';
 import { useEffect, useEffectEvent, useState, type ChangeEvent, type FC, type KeyboardEvent, type MouseEvent} from 'react';
@@ -64,7 +65,6 @@ import {
   WaterDrop as WaterDropIcon,
 } from '@mui/icons-material';
 import type {GridColDef, GridRenderCellParams} from '@mui/x-data-grid';
-import {DataGrid} from '@mui/x-data-grid';
 import {frFR} from '@mui/x-data-grid/locales';
 import {DatePicker} from '@mui/x-date-pickers/DatePicker';
 import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
@@ -876,6 +876,7 @@ const FormikContent: FC<FormikContentProps> = (props: FormikContentProps) => {
   const prestationColumns: GridColDef[] = ([
     {
       field: 'nom',
+      valueFormatter: (value: string) => prestationNomItemsList.find((item) => item.code === value)?.value ?? value,
       headerName: t.contracts.designation,
       flex: 1.5,
       minWidth: 150,
@@ -934,6 +935,7 @@ const FormikContent: FC<FormikContentProps> = (props: FormikContentProps) => {
     },
     {
       field: 'quantite',
+      valueFormatter: (value: number) => value || '',
       headerName: t.contracts.quantity,
       flex: 0.9,
       minWidth: 100,
@@ -966,6 +968,7 @@ const FormikContent: FC<FormikContentProps> = (props: FormikContentProps) => {
     },
     {
       field: 'unite',
+      valueFormatter: (value: string) => prestationUniteItemsList.find((item) => item.code === value)?.value ?? value,
       headerName: t.contracts.unit,
       flex: 0.8,
       minWidth: 100,
@@ -993,6 +996,7 @@ const FormikContent: FC<FormikContentProps> = (props: FormikContentProps) => {
     },
     {
       field: 'prix_unitaire',
+      valueFormatter: (value: number) => [value || '', formik.values.devise].filter(Boolean).join(' '),
       headerName: t.contracts.unitPrice,
       flex: 1.1,
       minWidth: 130,
@@ -1026,6 +1030,7 @@ const FormikContent: FC<FormikContentProps> = (props: FormikContentProps) => {
     },
     {
       field: 'total',
+      valueFormatter: (_value: unknown, row: { quantite: number; prix_unitaire: number }) => (row.quantite * row.prix_unitaire).toLocaleString('fr-MA') + ' ' + formik.values.devise,
       headerName: t.contracts.total,
       flex: 0.8,
       minWidth: 100,
@@ -1109,6 +1114,7 @@ const FormikContent: FC<FormikContentProps> = (props: FormikContentProps) => {
     },
     {
       field: 'pourcentage',
+      valueFormatter: (value: number) => value || '',
       headerName: t.contracts.percentage,
       flex: 1,
       minWidth: 120,
@@ -1206,6 +1212,7 @@ const FormikContent: FC<FormikContentProps> = (props: FormikContentProps) => {
     },
     {
       field: 'pourcentage',
+      valueFormatter: (value: number) => value || '',
       headerName: t.contracts.percentage,
       flex: 1,
       minWidth: 120,
@@ -2155,7 +2162,7 @@ const FormikContent: FC<FormikContentProps> = (props: FormikContentProps) => {
                   </Stack>
                   <Divider sx={{mb: 3}}/>
                   <Box sx={{width: '100%'}}>
-                    <DataGrid
+                    <ExportableDataGrid
                       rows={trancheRows}
                       columns={trancheColumns}
                       paginationModel={tranchePaginationModel}
@@ -2844,7 +2851,7 @@ const FormikContent: FC<FormikContentProps> = (props: FormikContentProps) => {
                   </Stack>
                   <Divider sx={{mb: 3}}/>
                   <Box sx={{width: '100%'}}>
-                    <DataGrid
+                    <ExportableDataGrid
                       rows={stTrancheRows}
                       columns={stTrancheColumns}
                       paginationModel={stTranchePaginationModel}
@@ -3098,7 +3105,7 @@ const FormikContent: FC<FormikContentProps> = (props: FormikContentProps) => {
                     </Typography>
                   )}
                   <Box sx={{width: '100%'}}>
-                    <DataGrid
+                    <ExportableDataGrid
                       rows={prestationRows}
                       columns={prestationColumns}
                       paginationModel={prestationPaginationModel}

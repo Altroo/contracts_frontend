@@ -245,6 +245,7 @@ const ContractsListClient: FC<SessionProps> = ({session}: SessionProps) => {
     },
     {
       field: 'client_nom',
+      valueFormatter: (value: string | null) => value ?? '—',
       headerName: t.contracts.client,
       flex: 1.2,
       minWidth: 130,
@@ -258,6 +259,7 @@ const ContractsListClient: FC<SessionProps> = ({session}: SessionProps) => {
     },
     {
       field: 'company',
+      valueFormatter: (value: string | number | null, row: { company_display?: string | null }) => row.company_display ?? value ?? '—',
       headerName: t.contracts.company,
       flex: 0.9,
       minWidth: 120,
@@ -278,6 +280,7 @@ const ContractsListClient: FC<SessionProps> = ({session}: SessionProps) => {
     },
     {
       field: 'contract_category',
+      valueFormatter: (value: string | undefined) => contractCategoryItemsList.find((item) => item.code === value)?.value ?? value ?? '—',
       headerName: t.contracts.category,
       flex: 0.9,
       minWidth: 130,
@@ -296,6 +299,7 @@ const ContractsListClient: FC<SessionProps> = ({session}: SessionProps) => {
     },
     {
       field: 'type_contrat_display',
+      valueFormatter: (value: string | null, row: { contract_category?: string }) => row.contract_category === 'sous_traitance' ? '—' : (value ?? '—'),
       headerName: t.contracts.contractType,
       flex: 1.2,
       minWidth: 140,
@@ -312,6 +316,7 @@ const ContractsListClient: FC<SessionProps> = ({session}: SessionProps) => {
     },
     {
       field: 'statut',
+      valueFormatter: (value: string) => statutFilterOptions.find((option) => option.value === value)?.label ?? (value || '-'),
       headerName: t.contracts.status,
       flex: 0.8,
       minWidth: 100,
@@ -332,6 +337,7 @@ const ContractsListClient: FC<SessionProps> = ({session}: SessionProps) => {
     },
     {
       field: 'date_contrat',
+      valueFormatter: (value: string | null) => formatDate(value),
       headerName: t.contracts.contractDate,
       flex: 1,
       minWidth: 130,
@@ -349,6 +355,7 @@ const ContractsListClient: FC<SessionProps> = ({session}: SessionProps) => {
     },
     {
       field: 'montant_ht',
+      valueFormatter: (value: string | number | null, row: { devise: string }) => value == null ? '—' : Number(value).toLocaleString('fr-MA') + ' ' + row.devise,
       headerName: t.contracts.amountHT,
       flex: 1,
       minWidth: 120,
