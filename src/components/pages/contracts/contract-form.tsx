@@ -1114,7 +1114,7 @@ const FormikContent: FC<FormikContentProps> = (props: FormikContentProps) => {
     },
     {
       field: 'pourcentage',
-      valueFormatter: (value: number) => value || '',
+      valueFormatter: (value: number) => value ? `${value}%` : '',
       headerName: t.contracts.percentage,
       flex: 1,
       minWidth: 120,
@@ -1212,7 +1212,7 @@ const FormikContent: FC<FormikContentProps> = (props: FormikContentProps) => {
     },
     {
       field: 'pourcentage',
-      valueFormatter: (value: number) => value || '',
+      valueFormatter: (value: number) => value ? `${value}%` : '',
       headerName: t.contracts.percentage,
       flex: 1,
       minWidth: 120,
@@ -1249,6 +1249,7 @@ const FormikContent: FC<FormikContentProps> = (props: FormikContentProps) => {
     },
     {
       field: 'delai_jours',
+      valueFormatter: (value: number | null | undefined) => value == null ? '' : `${value} j`,
       headerName: t.contracts.delayDays,
       flex: 0.8,
       minWidth: 100,
