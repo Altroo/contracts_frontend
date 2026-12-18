@@ -1,5 +1,6 @@
 'use client';
 
+import {usePdfPreview} from '@/providers/pdfPreviewProvider';
 import {showPdfError} from '@/utils/pdfErrors';
 
 import {runWithCleanup} from '@/utils/runWithCleanup';
@@ -50,6 +51,7 @@ const ContractsListClient: FC<SessionProps> = ({session}: SessionProps) => {
   const router = useRouter();
   const {onSuccess, onError, onInfo} = useToast();
   const {t} = useLanguage();
+  const openPdf = usePdfPreview();
   const {contractCategoryItemsList} = getTranslatedRawData(t);
   const token = useInitAccessToken(session);
 
@@ -187,10 +189,12 @@ const ContractsListClient: FC<SessionProps> = ({session}: SessionProps) => {
       await runWithCleanup(
         async () => {
           try {
-            let url: string;
-            if (pendingDocFormat === 'pdf') url = CONTRACT_PDF(printMenuItemId, language);
-            else url = CONTRACT_DOC(printMenuItemId, language);
-            const blob = pendingDocFormat === 'pdf' ? await fetchPdfBlob(url, token!) : await fetchFileBlob(url, token!);
+            if (pendingDocFormat === 'pdf') {
+              const blob = await fetchPdfBlob(CONTRACT_PDF(printMenuItemId, language), token!);
+              openPdf(blob, `contrat-${printMenuItemId}.pdf`);
+              return;
+            }
+            const blob = await fetchFileBlob(CONTRACT_DOC(printMenuItemId, language), token!);
             const blobUrl = window.URL.createObjectURL(blob);
             window.open(blobUrl, '_blank');
             setTimeout(() => window.URL.revokeObjectURL(blobUrl), 60_000);

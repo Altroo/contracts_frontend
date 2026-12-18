@@ -1,5 +1,6 @@
 'use client';
 
+import {usePdfPreview} from '@/providers/pdfPreviewProvider';
 import {showPdfError} from '@/utils/pdfErrors';
 
 import { listReturnUrl } from '@/utils/listReturn';
@@ -163,6 +164,7 @@ const ContractViewClient: FC<Props> = ({session, id}) => {
   const [patchStatut] = usePatchContractStatutMutation();
   const {onSuccess, onError, onInfo} = useToast();
   const {t} = useLanguage();
+  const openPdf = usePdfPreview();
   const {
     clauseResiliationItemsList,
     clientQualiteItemsList,
@@ -201,10 +203,12 @@ const ContractViewClient: FC<Props> = ({session, id}) => {
     await runWithCleanup(
       async () => {
         try {
-          let url: string;
-          if (pendingDocFormat === 'pdf') url = CONTRACT_PDF(id, language);
-          else url = CONTRACT_DOC(id, language);
-          const blob = pendingDocFormat === 'pdf' ? await fetchPdfBlob(url, token) : await fetchFileBlob(url, token);
+          if (pendingDocFormat === 'pdf') {
+            const blob = await fetchPdfBlob(CONTRACT_PDF(id, language), token);
+            openPdf(blob, `contrat-${id}.pdf`);
+            return;
+          }
+          const blob = await fetchFileBlob(CONTRACT_DOC(id, language), token);
           const blobUrl = window.URL.createObjectURL(blob);
           window.open(blobUrl, '_blank');
           setTimeout(() => window.URL.revokeObjectURL(blobUrl), 60_000);

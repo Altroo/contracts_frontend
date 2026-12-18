@@ -555,6 +555,9 @@ export type TranslationDictionary = {
 		homeBtn: string;
 	};
 	pdf: {
+		previewTitle: string;
+		download: string;
+		previewUnavailable: string;
 		translationPending: string;
 		generatePdf: string;
 		chooseLanguage: string;

@@ -120,6 +120,7 @@ const nextConfig: NextConfig = {
               "font-src 'self' https://fonts.gstatic.com data:",
               `img-src 'self' https://contrats-api.elbouazzatiholding.ma data: blob:${isDev ? ' http://localhost:8001 http://127.0.0.1:8001' : ''}`,
               `connect-src 'self' https://contrats-api.elbouazzatiholding.ma wss://contrats-api.elbouazzatiholding.ma${isDev ? ' http://localhost:8001 http://127.0.0.1:8001 ws://localhost:8001 ws://127.0.0.1:8001' : ''}`,
+              "frame-src 'self' blob:",
               "frame-ancestors 'self'",
               "base-uri 'self'",
               "form-action 'self'",
